@@ -11,10 +11,61 @@ const { locale = "en" } = Astro.props;
 const t = ui[locale];
 ---
 
-<div class="text-center min-h-[50vh] md:min-h-[60vh] flex flex-col items-center justify-center gap-6">
+<div
+  class="text-center min-h-[50vh] md:min-h-[60vh] flex flex-col items-center justify-center gap-6"
+>
   <p class="text-xl text-text max-w-2xl">
-    {t.contactLead} <span class="text-highlight">{t.contactWord}</span> {t.contactTail}
+    {t.contactLead}
+    <span class="contact-typed-phrase inline-block whitespace-nowrap text-highlight" aria-hidden="true"></span>
+    {t.contactTail}
   </p>
   <p class="text-sm text-text/60 max-w-md">{t.contactSub}</p>
   <SocialLinks locale={locale} />
 </div>
+
+<script>
+  import Typed from "typed.js";
+
+  const words = [
+    "amazing",
+    "incrível",
+    "increíble",
+    "incroyable",
+    "unglaublich",
+    "incredibile",
+    "fantástico",
+    "espetacular",
+    "magnifique",
+    "astonishing",
+    "素晴らしい",
+    "놀라운",
+    "惊人",
+    "офигенно",
+    "رائع",
+  ];
+
+  let typed: Typed | null = null;
+
+  function initContactPhrase() {
+    typed?.destroy();
+    typed = null;
+    const target = document.querySelector<HTMLElement>(".contact-typed-phrase");
+    if (!target) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      target.textContent = "amazing";
+      return;
+    }
+    typed = new Typed(target, {
+      strings: [...words].sort(() => Math.random() - 0.5),
+      typeSpeed: 50,
+      backSpeed: 25,
+      backDelay: 1500,
+      loop: true,
+      showCursor: true,
+      cursorChar: "|",
+    });
+  }
+
+  document.addEventListener("astro:page-load", initContactPhrase);
+</script>
