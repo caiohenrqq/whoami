@@ -10,8 +10,10 @@ interface Props {
 const { locale = "en" } = Astro.props;
 const t = ui[locale];
 const years = yearsOfExperience();
+const internalLink =
+  "transition-colors inline-block px-1 underline bg-highlight font-bold text-primary hover:bg-text";
 const link =
-  "transition-colors inline-block px-1 underline bg-highlight font-bold text-primary hover:bg-accent hover:text-text";
+  "ext transition-colors inline-block px-1 underline bg-highlight font-bold text-primary hover:bg-text";
 ---
 
 <div class="space-y-4 text-base/relaxed">
@@ -37,12 +39,12 @@ const link =
         </p>
         <p>
           Take a look at my{" "}
-          <span class="whitespace-nowrap"><a href={t.journeyPath} class={link}>journey of overcoming</a>.</span>
+          <span class="whitespace-nowrap"><a href={t.journeyPath} class={internalLink}>journey of overcoming</a>.</span>
         </p>
         <p>
           Currently pursuing a <strong>{profile.university.degree.en}</strong> at{" "}
           <span class="whitespace-nowrap"><a href={profile.university.url} class={link} target="_blank" rel="noopener noreferrer">{profile.university.name}</a>.</span> I work comfortably in English 🇺🇸 (C1,{" "}
-          <span class="whitespace-nowrap"><a href={profile.englishCertificate} class="transition-colors underline font-bold hover:bg-accent hover:text-text" target="_blank" rel="noopener noreferrer">certificate</a>)</span> and Portuguese 🇧🇷/🇵🇹.
+          <span class="whitespace-nowrap"><a href={profile.englishCertificate} class="ext transition-colors underline font-bold hover:text-highlight" target="_blank" rel="noopener noreferrer">certificate</a>)</span> and Portuguese <span class="whitespace-nowrap">🇧🇷/🇵🇹.</span>
         </p>
       </>
     ) : (
@@ -60,12 +62,12 @@ const link =
         </p>
         <p>
           Dê uma olhada na minha{" "}
-          <span class="whitespace-nowrap"><a href={t.journeyPath} class={link}>jornada de superação</a>.</span>
+          <span class="whitespace-nowrap"><a href={t.journeyPath} class={internalLink}>jornada de superação</a>.</span>
         </p>
         <p>
           Cursando <strong>{profile.university.degree["pt-BR"]}</strong> na{" "}
           <span class="whitespace-nowrap"><a href={profile.university.url} class={link} target="_blank" rel="noopener noreferrer">{profile.university.name}</a>.</span> Trabalho com facilidade em inglês 🇺🇸 (C1,{" "}
-          <span class="whitespace-nowrap"><a href={profile.englishCertificate} class="transition-colors underline font-bold hover:bg-accent hover:text-text" target="_blank" rel="noopener noreferrer">certificado</a>)</span> e português 🇧🇷/🇵🇹.
+          <span class="whitespace-nowrap"><a href={profile.englishCertificate} class="ext transition-colors underline font-bold hover:text-highlight" target="_blank" rel="noopener noreferrer">certificado</a>)</span> e português <span class="whitespace-nowrap">🇧🇷/🇵🇹.</span>
         </p>
       </>
     )
@@ -134,7 +136,7 @@ const link =
       smartBackspace: true,
       loop: true,
       showCursor: true,
-      cursorChar: "|",
+      cursorChar: "▋",
     });
   }
 

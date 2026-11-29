@@ -45,7 +45,7 @@ const duration = formatDuration(job.start, job.end, locale);
   <p class="text-secondary font-medium">
     {
       job.url ? (
-        <a href={job.url} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors underline decoration-dotted underline-offset-4">{job.company}</a>
+        <a href={job.url} target="_blank" rel="noopener noreferrer" class="ext hover:text-highlight transition-colors underline decoration-dotted underline-offset-4">{job.company}</a>
       ) : (
         job.company
       )

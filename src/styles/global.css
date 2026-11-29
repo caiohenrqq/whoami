@@ -138,6 +138,31 @@
 	}
 }
 
+/* ---------- terminal touches ---------- */
+
+/* External text links read like paths: a small arrow, nothing else. */
+a.ext::after {
+	content: "\2197";
+	content: "\2197" / "";
+	display: inline-block;
+	margin-left: 0.2em;
+	font-size: 0.75em;
+	font-weight: 400;
+	text-decoration: none;
+	opacity: 0.6;
+}
+
+/* Typed.js block caret, blinking gently instead of flickering. */
+.typed-cursor.typed-cursor--blink {
+	animation: caret-blink 1.2s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+	50% {
+		opacity: 0;
+	}
+}
+
 /* ---------- motion ---------- */
 
 .timeline-pulse {
