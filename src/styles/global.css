@@ -104,10 +104,10 @@
 	--y: -100px;
 	--s: 1;
 	position: fixed;
-	top: -6px;
-	left: -6px;
-	width: 12px;
-	height: 12px;
+	top: -4px;
+	left: -4px;
+	width: 8px;
+	height: 8px;
 	border-radius: 50%;
 	background: var(--color-text);
 	pointer-events: none;
@@ -123,13 +123,12 @@
 }
 
 .cursor-ball.is-visible {
-	opacity: 1;
+	opacity: 0.45;
 }
 
-.cursor-ball.is-hovering {
-	--s: 2.2;
-	background: var(--color-highlight);
-	mix-blend-mode: difference;
+.cursor-ball.is-visible.is-hovering {
+	--s: 2.5;
+	opacity: 0.25;
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -167,16 +166,16 @@ a.ext::after {
 
 .timeline-pulse {
 	box-shadow: 0 0 0 0 rgb(241 196 15 / 0.6);
-	animation: timeline-pulse 2.2s ease-out infinite;
+	animation: timeline-pulse 3.2s ease-out infinite;
 }
 
 @keyframes timeline-pulse {
 	0% {
-		box-shadow: 0 0 0 0 rgb(241 196 15 / 0.55);
+		box-shadow: 0 0 0 0 rgb(241 196 15 / 0.35);
 	}
 	70%,
 	100% {
-		box-shadow: 0 0 0 10px rgb(241 196 15 / 0);
+		box-shadow: 0 0 0 6px rgb(241 196 15 / 0);
 	}
 }
 
