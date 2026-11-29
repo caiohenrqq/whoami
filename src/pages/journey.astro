@@ -1,7 +1,9 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Contact from "@components/Contact.astro";
+import Age from "@components/Age.astro";
 import Section from "@components/Section.astro";
+import { journeyAlternates } from "@/data/seo";
 import CircularGallery from "@/blocks/Components/CircularGallery/CircularGallery";
 
 const siteUrl = "https://caiohenrique.vercel.app";
@@ -10,11 +12,7 @@ const title = "Journey | Caio Henrique";
 const description =
   "Personal story from Caio Henrique about resilience, recovery, self-taught programming, and the path into software engineering.";
 const canonicalPath = "/journey";
-const alternateLocales = [
-  { hrefLang: "en", path: "/journey" },
-  { hrefLang: "pt-BR", path: "/pt-BR/jornada" },
-  { hrefLang: "x-default", path: "/journey" },
-];
+const alternateLocales = journeyAlternates;
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -35,7 +33,7 @@ const structuredData = {
 const galleryItems = [
   { image: "/journey/biggest-challenge-a.jpg", text: "bone marrow transplant" },
   { image: "/journey/biggest-challenge-b.jpg", text: "happy christmas!" },
-  { image: "/journey/biggest-challenge-c.jpg", text: "always smilling" },
+  { image: "/journey/biggest-challenge-c.jpg", text: "always smiling" },
   { image: "/journey/biggest-challenge.jpeg", text: "tech walter white xdd" },
   {
     image: "/journey/biggest-challenge-d.jpg",
@@ -44,7 +42,7 @@ const galleryItems = [
   { image: "/journey/biggest-challenge-e.jpg", text: "keep going" },
   { image: "/journey/biggest-challenge-f.jpg", text: "hard times" },
   { image: "/journey/after-challenge-b.jpg", text: "w/ alessandro (cabelo)" },
-  { image: "/journey/after-challenge-c.jpg", text: "always gonna be smilling" },
+  { image: "/journey/after-challenge-c.jpg", text: "always gonna be smiling" },
   { image: "/journey/after-challenge.jpg", text: "nowadays" },
   { image: "/journey/after-challenge-d.jpg", text: "thanks for reading" },
 ];
@@ -60,7 +58,7 @@ const galleryItems = [
   structuredData={structuredData}
 >
   <div class="container">
-    <Section title="Journey" id="journey">
+    <Section title="Journey" id="journey" as="h1">
       <p class="text-neutral-400 italic text-center p-4 my-8">
         "It doesn’t matter where you come from or what you’re facing. You can
         always be a hero, just keep trying!"
@@ -75,7 +73,7 @@ const galleryItems = [
         <p
           class="first-letter:text-4xl first-letter:font-bold first-letter:mr-2 first-letter:float-left first-letter:leading-none first-line:tracking-wide"
         >
-          My name is Caio Henrique de Oliveira Santana, I’m 21 years old. Born
+          My name is Caio Henrique de Oliveira Santana, I’m <Age /> years old. Born
           and raised in Ji-Paraná, Rondônia, far from the big tech hubs, and
           that shaped the way I solve problems. Many times, I had to figure
           things out on my own because opportunities around here were rare.
@@ -123,6 +121,13 @@ const galleryItems = [
           way pure theory never does.
         </p>
 
+        <p>
+          Today I'm at Celcoin, working on financial infrastructure:
+          modernizing a huge legacy system and tracing async workflows on AWS
+          when something breaks in production. When real money is involved,
+          fundamentals stop being theory.
+        </p>
+
         <div class="h-px bg-neutral-200"></div>
 
         <p>
@@ -168,7 +173,7 @@ const galleryItems = [
   <div
     class="sm:mx-auto h-[380px] sm:h-[420px] md:h-[500px] overflow-visible mb-25 md:mb-33"
   >
-    <CircularGallery bend={1} items={galleryItems} client:load />
+    <CircularGallery bend={1} items={galleryItems} client:visible />
     <div class="text-center opacity-60">scroll to the side here</div>
   </div>
   <div class="flex flex-col items-center">
@@ -180,9 +185,10 @@ const galleryItems = [
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
+      aria-hidden="true"
     >
       <path d="M6 9l6 6 6-6"></path>
     </svg>
   </div>
-  <Contact />
+  <Contact locale="en" />
 </Layout>

@@ -1,0 +1,16 @@
+---
+import { ageFrom, BIRTH_DATE } from "@/data/profile";
+---
+
+<span class="age" data-birth={BIRTH_DATE}>{ageFrom(BIRTH_DATE)}</span>
+
+<script>
+  import { ageFrom } from "@/data/profile";
+
+  // The build-time value goes stale after a birthday; refresh it in the browser.
+  document.addEventListener("astro:page-load", () => {
+    for (const el of document.querySelectorAll<HTMLElement>(".age[data-birth]")) {
+      el.textContent = String(ageFrom(el.dataset.birth ?? ""));
+    }
+  });
+</script>

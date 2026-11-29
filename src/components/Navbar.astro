@@ -1,204 +1,164 @@
 ---
 import { HiMenu, HiX } from "react-icons/hi";
+import { getLocale, ui } from "@/data/i18n";
 
-const urlSlugNow =
-  Astro.url.pathname.split("/").filter(Boolean).pop() ?? "home";
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const locale = getLocale(path);
+const t = ui[locale];
+const isHome = path === "/" || path === "/pt-BR";
+const isJourney = path === "/journey" || path === "/pt-BR/jornada";
 
-const isAtJourneySection = ["journey", "jornada"].includes(urlSlugNow);
-
-const currentLanguage = Astro.url.pathname.startsWith("/pt-BR")
-  ? "pt-BR"
-  : "en";
-
-const alternateLanguage = currentLanguage === "pt-BR" ? "en" : "pt-BR";
-const baseRoute = currentLanguage === "pt-BR" ? "/pt-BR" : "";
-
-function stripTrailingSlash(path: string) {
-  return path !== "/" ? path.replace(/\/+$/, "") : "/";
+function routeIn(target: "en" | "pt-BR") {
+  if (path === "/journey" || path === "/pt-BR/jornada") return target === "en" ? "/journey" : "/pt-BR/jornada";
+  const enPath = path.replace(/^\/pt-BR/, "") || "/";
+  return target === "en" ? enPath : enPath === "/" ? "/pt-BR" : `/pt-BR${enPath}`;
 }
 
-function getAlternateLanguageRoute(url: URL) {
-  const currentPath = stripTrailingSlash(url.pathname);
-  const queryString = url.search ?? "";
-  const fragment = url.hash ?? "";
+// Section links work from any page: on home they scroll, elsewhere they go home first.
+const homeAnchor = (id: string) => `${isHome ? "" : t.home}#${id}`;
 
-  if (currentPath === "/journey")
-    return `/pt-BR/jornada${queryString}${fragment}`;
-  if (currentPath === "/pt-BR/jornada")
-    return `/journey${queryString}${fragment}`;
-
-  if (currentPath === "/") {
-    return currentLanguage === "pt-BR"
-      ? `/${queryString}${fragment}`
-      : `/pt-BR${queryString}${fragment}`;
-  }
-
-  if (currentLanguage === "pt-BR") {
-    const englishPath = stripTrailingSlash(
-      currentPath.replace(/^\/pt-BR/, "") || "/"
-    );
-    return `${englishPath}${queryString}${fragment}`;
-  } else {
-    return `/pt-BR${currentPath}${queryString}${fragment}`;
-  }
-}
-
-const alternateRoute = getAlternateLanguageRoute(Astro.url);
-
-const languageContent = {
-  en: {
-    whoami: "/",
-    journey: "/journey",
-    experience: "/experience",
-    projects: "/projects",
-    contact: "/contact",
-    languageAria: "Switch to Portuguese",
-    flag: "🇧🇷",
-  },
-  "pt-BR": {
-    whoami: "/",
-    journey: "/jornada",
-    experience: "/experiência",
-    projects: "/projetos",
-    contact: "/contato",
-    languageLabel: "EN",
-    languageAria: "Mudar para Inglês",
-    flag: "🇺🇸",
-  },
-};
-
-const dictionary = languageContent[currentLanguage];
-
-const navbarLinksEn = [
-  { href: "/journey", label: "/journey" },
-  { href: "#experience", label: "/experience" },
-  { href: "#projects", label: "/projects" },
-  { href: "#contact", label: "/contact" },
+const links = [
+  { href: homeAnchor("experience"), label: t.sections.experience, section: "experience" },
+  { href: homeAnchor("stack"), label: t.sections.stack, section: "stack" },
+  { href: homeAnchor("projects"), label: t.sections.projects, section: "projects" },
+  { href: t.journeyPath, label: t.sections.journey, section: null, current: isJourney },
+  { href: homeAnchor("contact"), label: t.sections.contact, section: "contact" },
 ];
 
-const navbarLinksPtBr = [
-  { href: `${baseRoute}/jornada`, label: "/jornada" },
-  { href: `${baseRoute}#experience`, label: "/experiência" },
-  { href: `${baseRoute}#projects`, label: "/projetos" },
-  { href: `${baseRoute}#contact`, label: "/contato" },
-];
-
-const navbarLinks =
-  currentLanguage === "pt-BR" ? navbarLinksPtBr : navbarLinksEn;
+const languages = [
+  { code: "en", label: "EN", name: "English" },
+  { code: "pt-BR", label: "PT", name: "Português" },
+] as const;
 ---
 
-<header class="font-bold tracking-wider w-full pt-10 pl-5 pr-5 md:pl-0 md:pr-0">
-  <nav
-    class={`container flex items-center ${
-      isAtJourneySection ? "justify-center" : "justify-between"
-    }`}
-  >
-    <a
-      href={baseRoute || "/"}
-      class="text-xs sm:text-sm hover:text-accent transition-colors"
-    >
-      /whoami
+<header
+  class="site-header sticky top-0 z-40 w-full border-b border-transparent transition-[background-color,backdrop-filter,border-color] duration-300"
+>
+  <nav class="container flex h-16 md:h-20 items-center justify-between gap-6" aria-label="Main">
+    <a href={t.home} class="text-sm font-bold tracking-wide hover:text-accent transition-colors shrink-0">
+      <span class="text-highlight">~</span>/whoami
     </a>
 
-    {
-      isAtJourneySection && (
-        <a
-          href={alternateRoute}
-          hreflang={alternateLanguage}
-          aria-label={dictionary.languageAria}
-          class="ml-3 text-[0.6rem] sm:text-sm opacity-80 hover:opacity-100 inline-flex items-center gap-1"
-        >
-          <span class="text-xl">{dictionary.flag}</span>
-        </a>
-      )
-    }
-
-    <!-- Desktop -->
-    {
-      !isAtJourneySection && (
-        <div class="hidden md:flex items-center space-x-3 sm:space-x-6">
-          {navbarLinks.map((link) => (
-            <a
-              href={link.href}
-              class="text-[0.6rem] sm:text-sm hover:text-accent transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-
-          <a
-            href={alternateRoute}
-            hreflang={alternateLanguage}
-            aria-label={dictionary.languageAria}
-            class="text-[0.6rem] sm:text-sm opacity-80 hover:opacity-100 inline-flex items-center gap-1"
-          >
-            <span class="text-[0.8em] align-super">
-              {currentLanguage === "en" ? "click me! " : "clique aqui!"}
-            </span>
-            <span class="text-xl">{dictionary.flag}</span>
-          </a>
-        </div>
-      )
-    }
-
-    <!-- Mobile toggle menu button -->
-    {
-      !isAtJourneySection && (
-        <div class="md:hidden ml-auto flex items-center gap-3">
-          <a
-            href={alternateRoute}
-            hreflang={alternateLanguage}
-            aria-label={dictionary.languageAria}
-            class="inline-flex items-center opacity-80 hover:opacity-100"
-          >
-            <span class="text-2xl leading-none">{dictionary.flag}</span>
-          </a>
-
-          <button
-            id="menu-navbar-mobile-toggle"
-            class="rounded focus:outline-none"
-            aria-label="Toggle navbar menu"
-            aria-expanded="false"
-            data-open="false"
-          >
-            <HiMenu className="h-6 w-6 block [data-open='true']:hidden" />
-            <HiX className="h-6 w-6 hidden [data-open='true']:block" />
-          </button>
-        </div>
-      )
-    }
-  </nav>
-
-  <!-- Mobile menu-->
-  {
-    !isAtJourneySection && (
-      <div id="mobile-navbar-menu" class="md:hidden hidden mt-2 origin-top">
-        <ul class="flex flex-col gap-4 p-4">
-          {navbarLinks.map((link) => (
+    <div class="flex items-center gap-5 lg:gap-7">
+      <ul class="hidden md:flex items-center gap-5 lg:gap-7 text-[0.8rem] font-medium">
+        {
+          links.map((link) => (
             <li>
               <a
                 href={link.href}
-                class="block py-1 text-sm hover:text-accent transition-colors"
-              >
-                {link.label}
-              </a>
+                data-section={link.section}
+                aria-current={link.current ? "page" : undefined}
+                class="nav-link text-text/80 hover:text-text transition-colors"
+              >{link.label}</a>
             </li>
-          ))}
-        </ul>
+          ))
+        }
+      </ul>
+
+      <span class="hidden md:block h-4 w-px bg-white/15" aria-hidden="true"></span>
+
+      <div
+        class="flex items-center rounded-full border border-white/15 p-0.5 text-[0.7rem] font-bold"
+        role="group"
+        aria-label={locale === "pt-BR" ? "Idioma" : "Language"}
+      >
+        {
+          languages.map((lang) =>
+            lang.code === locale ? (
+              <span class="rounded-full bg-highlight px-2.5 py-1 text-primary" aria-current="true" title={lang.name}>{lang.label}</span>
+            ) : (
+              <a
+                href={routeIn(lang.code)}
+                hreflang={lang.code}
+                lang={lang.code}
+                title={lang.name}
+                aria-label={t.switchLanguage}
+                class="rounded-full px-2.5 py-1 text-text/60 hover:text-text transition-colors"
+              >{lang.label}</a>
+            ),
+          )
+        }
       </div>
-    )
-  }
+
+      <button
+        id="menu-navbar-mobile-toggle"
+        type="button"
+        class="group md:hidden rounded py-1 pl-1"
+        aria-label={t.toggleMenu}
+        aria-controls="mobile-navbar-menu"
+        aria-expanded="false"
+        data-open="false"
+      >
+        <HiMenu className="h-6 w-6 block group-data-[open=true]:hidden" aria-hidden="true" />
+        <HiX className="h-6 w-6 hidden group-data-[open=true]:block" aria-hidden="true" />
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-navbar-menu" class="md:hidden hidden origin-top">
+    <ul class="container flex flex-col gap-1 pb-5 text-sm font-medium">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              data-section={link.section}
+              aria-current={link.current ? "page" : undefined}
+              class="nav-link inline-block py-2 text-text/80 hover:text-text transition-colors"
+            >{link.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </header>
+
 <script>
   import { initMobileMenuAnimation } from "@/scripts/mobile-menu-animation";
 
-  function setupMobileMenu() {
-    if (document.getElementById("menu-navbar-mobile-toggle")) {
-      initMobileMenuAnimation();
+  let spy: IntersectionObserver | null = null;
+
+  // Registered once; looks the header up each time because view transitions replace it.
+  function updateHeaderState() {
+    document
+      .querySelector<HTMLElement>(".site-header")
+      ?.classList.toggle("is-scrolled", window.scrollY > 8);
+  }
+  window.addEventListener("scroll", updateHeaderState, { passive: true });
+
+  function initScrollSpy() {
+    spy?.disconnect();
+    const navLinks = document.querySelectorAll<HTMLAnchorElement>(".nav-link[data-section]");
+    if (!navLinks.length) return;
+
+    const setActive = (id: string | null) => {
+      for (const link of navLinks) {
+        const active = link.dataset.section === id;
+        link.classList.toggle("is-active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    };
+
+    spy = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }
+      },
+      // A thin band across the upper middle of the viewport decides the active section.
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+
+    for (const id of ["about", "impact", "experience", "stack", "projects", "contact"]) {
+      const section = document.getElementById(id);
+      if (section) spy.observe(section);
     }
   }
 
-  setupMobileMenu();
-
-  document.addEventListener("astro:after-swap", setupMobileMenu);
+  document.addEventListener("astro:page-load", () => {
+    updateHeaderState();
+    initScrollSpy();
+    if (document.getElementById("menu-navbar-mobile-toggle")) initMobileMenuAnimation();
+  });
 </script>

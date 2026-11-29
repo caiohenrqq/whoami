@@ -1,0 +1,35 @@
+---
+import { type Locale, skills } from "@/data/profile";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<!--
+  One grid for the whole list (rows use display:contents), so the label column is
+  as wide as the longest label in either language and every row lines up.
+  Items wrap only between entries, and each comma is glued to the item before it,
+  so a wrapped line never starts with a separator.
+-->
+<dl
+  class="rounded-lg border border-white/10 bg-primary/60 backdrop-blur-sm p-4 sm:p-6 text-sm grid grid-cols-1 sm:grid-cols-[max-content_1fr] gap-x-8 gap-y-1 sm:gap-y-3"
+>
+  {
+    skills.map(({ group, items }) => (
+      <div class="contents">
+        <dt class="text-highlight whitespace-nowrap pt-2 first:pt-0 sm:pt-0">
+          <span class="text-text/40">$ </span>
+          {group[locale]}
+        </dt>
+        <dd class="text-text/85 leading-relaxed flex flex-wrap gap-x-[1.25ch]">
+          {items.map((item, i) => (
+            <span class="whitespace-nowrap">{item}{i < items.length - 1 && <span class="text-text/30">,</span>}</span>
+          ))}
+        </dd>
+      </div>
+    ))
+  }
+</dl>

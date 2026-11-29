@@ -17,6 +17,20 @@
 		@apply cursor-default;
 	}
 
+	/* Interactive things should look interactive. */
+	a,
+	a *,
+	button,
+	button *,
+	summary,
+	[role="button"] {
+		@apply cursor-pointer;
+	}
+
+	:focus-visible {
+		@apply outline-2 outline-offset-2 outline-highlight rounded-sm;
+	}
+
 	::selection {
 		@apply bg-highlight text-primary;
 	}
@@ -27,7 +41,7 @@
 
 	html,
 	body {
-		height: 100%;
+		min-height: 100%;
 	}
 
 	body {
@@ -36,8 +50,11 @@
 }
 
 @layer utilities {
+	/* One layout rule for the header and every section: content is at most 48rem
+	   wide and always keeps a 1.5rem gutter, so nothing ever touches the edge and
+	   the navbar, headings and content share the exact same left and right edges. */
 	.container {
-		@apply mx-auto w-full max-w-3xl;
+		@apply mx-auto w-full max-w-[51rem] px-6;
 	}
 
 	.border {
@@ -45,48 +62,120 @@
 	}
 }
 
-.cursor-spotlight {
-	position: fixed;
-	inset: 0;
-	pointer-events: none;
-	background: repeating-linear-gradient(
-			0deg,
-			rgba(255, 255, 255, 0.05) 0 1px,
-			transparent 1px 24px
-		),
-		repeating-linear-gradient(
-			90deg,
-			rgba(255, 255, 255, 0.05) 0 1px,
-			transparent 1px 24px
-		);
-	background-size: 24px 24px;
-	mask-image: radial-gradient(
-		circle 120px at var(--x, 50%) var(--y, 50%),
-		white 70%,
-		transparent 100%
-	);
-	-webkit-mask-image: radial-gradient(
-		circle 120px at var(--x, 50%) var(--y, 50%),
-		white 70%,
-		transparent 150%
-	);
+/* ---------- header ---------- */
+
+.site-header.is-scrolled {
+	background-color: rgb(26 26 26 / 0.9);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	border-bottom-color: rgb(255 255 255 / 0.06);
 }
 
-.cursor-ball {
-	transition: transform 0.2s ease;
-	position: fixed;
-	top: 0;
+.nav-link {
+	position: relative;
+}
+
+.nav-link::after {
+	content: "";
+	position: absolute;
 	left: 0;
+	right: 0;
+	bottom: -6px;
+	height: 2px;
+	background: var(--color-highlight);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.25s ease;
+}
+
+.nav-link.is-active,
+.nav-link[aria-current="page"] {
+	color: var(--color-highlight);
+}
+
+.nav-link.is-active::after,
+.nav-link[aria-current="page"]::after {
+	transform: scaleX(1);
+}
+
+/* ---------- cursor ---------- */
+
+.cursor-ball {
+	--x: -100px;
+	--y: -100px;
+	--s: 1;
+	position: fixed;
+	top: -6px;
+	left: -6px;
 	width: 12px;
 	height: 12px;
 	border-radius: 50%;
 	background: var(--color-text);
 	pointer-events: none;
-	transform: translate(-50%, -50%);
+	z-index: 60;
+	opacity: 0;
+	/* Scale lives inside the same transform, after the translate, so it grows the dot
+	   around its own center instead of scaling its on-screen position too. */
+	transform: translate(var(--x), var(--y)) scale(var(--s));
+	transition:
+		transform 0.2s ease,
+		opacity 0.2s ease,
+		background-color 0.2s ease;
 }
 
-.about-greeting {
-	background-image: linear-gradient(90deg, #fdc500, #f99c2d);
-	background-size: 0% 100%;
-	background-repeat: no-repeat;
+.cursor-ball.is-visible {
+	opacity: 1;
+}
+
+.cursor-ball.is-hovering {
+	--s: 2.2;
+	background: var(--color-highlight);
+	mix-blend-mode: difference;
+}
+
+@media (hover: none), (pointer: coarse) {
+	.cursor-ball {
+		display: none;
+	}
+}
+
+/* ---------- motion ---------- */
+
+.timeline-pulse {
+	box-shadow: 0 0 0 0 rgb(241 196 15 / 0.6);
+	animation: timeline-pulse 2.2s ease-out infinite;
+}
+
+@keyframes timeline-pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgb(241 196 15 / 0.55);
+	}
+	70%,
+	100% {
+		box-shadow: 0 0 0 10px rgb(241 196 15 / 0);
+	}
+}
+
+.scroll-arrow {
+	animation: scroll-arrow 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes scroll-arrow {
+	from {
+		transform: translateY(0) rotate(0deg);
+	}
+	to {
+		transform: translateY(8px) rotate(-3deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }

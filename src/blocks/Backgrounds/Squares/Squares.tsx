@@ -176,10 +176,21 @@ const Squares: React.FC<SquaresProps> = ({
 
         canvas.addEventListener("mousemove", handleMouseMove);
         canvas.addEventListener("mouseleave", handleMouseLeave);
-        requestRef.current = requestAnimationFrame(updateAnimation);
+
+        // Static grid for people who prefer reduced motion; animated otherwise.
+        const reduceMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        ).matches;
+        if (reduceMotion) {
+            drawGrid();
+            window.addEventListener("resize", drawGrid);
+        } else {
+            requestRef.current = requestAnimationFrame(updateAnimation);
+        }
 
         return () => {
             window.removeEventListener("resize", resizeCanvas);
+            window.removeEventListener("resize", drawGrid);
             if (requestRef.current) cancelAnimationFrame(requestRef.current);
             canvas.removeEventListener("mousemove", handleMouseMove);
             canvas.removeEventListener("mouseleave", handleMouseLeave);
@@ -189,7 +200,7 @@ const Squares: React.FC<SquaresProps> = ({
     return (
         <canvas
             ref={canvasRef}
-            className="w-full h-full border-none block fixed inset -z-1"
+            className="w-full h-full border-none block fixed inset-0 -z-1 pointer-events-auto"
         ></canvas>
     );
 };

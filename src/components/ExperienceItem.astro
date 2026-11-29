@@ -1,57 +1,81 @@
 ---
+import { ui } from "@/data/i18n";
+import {
+	type Experience,
+	formatDuration,
+	formatYearMonth,
+	type Locale,
+} from "@/data/profile";
+
 interface Props {
-	id?: string;
-	title: string;
-	company: string;
-	start: string;
-	end: string;
-	location?: string;
-	description?: string;
-	responsibilities?: string[];
-	technologies?: string[];
+	job: Experience;
+	locale: Locale;
 }
 
-const {
-	title,
-	company,
-	start,
-	end,
-	location,
-	description,
-	responsibilities,
-	technologies,
-} = Astro.props;
+const { job, locale } = Astro.props;
+const t = ui[locale];
+const isCurrent = job.end === null;
+const range = `${formatYearMonth(job.start, locale)} – ${
+	job.end ? formatYearMonth(job.end, locale) : t.present
+}`;
+const duration = formatDuration(job.start, job.end, locale);
 ---
 
-<div class="my-6">
-	<div class="flex justify-between items-start flex-wrap gap-2 mb-2">
-		<div>
-			<h3 class="font-heading text-xl font-bold">{title}</h3>
-			<p class="text-secondary font-medium">
-                {company} {location && `· ${location}`}
-            </p>
-		</div>
-	</div>
-    
-    <p class="mb-2 text-text/50">{start} – {end}</p>
+<li class="group relative pb-10 last:pb-0">
+  <!-- timeline rail + node live in the gutter, so the text lines up with the section heading -->
+  <span class="absolute -left-[13px] top-3 bottom-0 w-px bg-white/10 group-last:hidden" aria-hidden="true"></span>
+  <span
+    class:list={[
+      "absolute -left-[18px] top-[9px] h-[11px] w-[11px] rounded-full border-2",
+      isCurrent ? "border-highlight bg-highlight timeline-pulse" : "border-white/30 bg-background",
+    ]}
+    aria-hidden="true"
+  ></span>
 
-	{description && <p class="text-text/90 mb-4">{description}</p>}
+  <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+    <h3 class="font-heading text-xl font-bold">{job.role[locale]}</h3>
+    {
+      isCurrent && (
+        <span class="rounded-full bg-highlight/15 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-widest text-highlight">
+          {t.current}
+        </span>
+      )
+    }
+  </div>
+  <p class="text-secondary font-medium">
+    {
+      job.url ? (
+        <a href={job.url} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors underline decoration-dotted underline-offset-4">{job.company}</a>
+      ) : (
+        job.company
+      )
+    }
+    <span class="text-secondary/70"> · {job.location[locale]}</span>
+  </p>
 
-	{responsibilities && (
-		<ul class="list-disc list-inside space-y-2 tracking-tight text-text/90 text-sm">
-			{responsibilities.map(item => (
-				<li>{item}</li>
-			))}
-		</ul>
-	)}
+  <p class="mt-1 mb-3 text-sm text-text/50">
+    <time datetime={job.start}>{range}</time>
+    <span class="text-text/30"> · {duration}</span>
+  </p>
 
-	{technologies && (
-		<div class="flex flex-wrap gap-2 mt-4">
-			{technologies.map(tag => (
-				<span class="text-xs bg-secondary/20 text-secondary px-2 py-1 rounded-full">
-					{tag}
-				</span>
-			))}
-		</div>
-	)}
-</div>
+  <p class="text-text/90 mb-4">{job.summary[locale]}</p>
+
+  <ul class="space-y-2 tracking-tight text-text/90 text-sm">
+    {
+      job.highlights[locale].map((item) => (
+        <li class="flex gap-2">
+          <span class="text-highlight select-none" aria-hidden="true">▸</span>
+          <span>{item}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="flex flex-wrap gap-2 mt-4">
+    {
+      job.stack.map((tag) => (
+        <span class="text-xs bg-secondary/20 text-secondary px-2 py-1 rounded-full">{tag}</span>
+      ))
+    }
+  </div>
+</li>

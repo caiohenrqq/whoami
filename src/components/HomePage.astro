@@ -1,0 +1,54 @@
+---
+import { ui } from "@/data/i18n";
+import { experiences, type Locale, projects } from "@/data/profile";
+import About from "./About.astro";
+import Contact from "./Contact.astro";
+import ExperienceItem from "./ExperienceItem.astro";
+import Impact from "./Impact.astro";
+import ProjectCard from "./ProjectCard.astro";
+import Section from "./Section.astro";
+import Skills from "./Skills.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+---
+
+<div class="container">
+  <Section id="about" title={t.sections.about} as="h1">
+    <About locale={locale} />
+  </Section>
+
+  <Section id="impact" title={t.sections.impact}>
+    <Impact locale={locale} />
+  </Section>
+
+  <div class="border"></div>
+
+  <Section id="experience" title={t.sections.experience}>
+    <ol class="mt-6">
+      {experiences.map((job) => <ExperienceItem job={job} locale={locale} />)}
+    </ol>
+  </Section>
+
+  <div class="border"></div>
+
+  <Section id="stack" title={t.sections.stack}>
+    <Skills locale={locale} />
+  </Section>
+
+  <div class="border"></div>
+
+  <Section id="projects" title={t.sections.projects}>
+    {projects.map((project) => <ProjectCard project={project} locale={locale} />)}
+  </Section>
+
+  <div class="border"></div>
+
+  <Section id="contact" title={t.sections.contact}>
+    <Contact locale={locale} />
+  </Section>
+</div>

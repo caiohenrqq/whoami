@@ -42,6 +42,14 @@ Open your browser at **[http://localhost:4321](http://localhost:4321)** (Astro's
 
 ---
 
+## ✏️ Updating content
+
+All content lives in **`src/data/profile.ts`** (experience, impact numbers, stack, projects, in both 🇺🇸 and 🇧🇷). Both locales render from it, so update it once. SEO and structured data are in `src/data/seo.ts`; UI strings in `src/data/i18n.ts`.
+
+To swap the CV, replace `public/cv/Caio_Henrique_Software_Engineer.pdf`. Old CV URLs redirect to it through `vercel.json`.
+
+---
+
 ## 📦 Build for Production
 
 Create an optimized build:
