@@ -1,9 +1,13 @@
 ---
+import { getLocale } from "@/data/i18n";
+
 const currentYear = new Date().getFullYear();
+const locale = getLocale(Astro.url.pathname);
 ---
 
-<footer class="text-center py-8 text-xs md:text-sm text-text/50">
-	<p>
-		&copy; {currentYear} &middot; Built with ❤️ by caiohenrqq
+<footer class="text-center py-8 text-xs md:text-sm text-text/50 space-y-1">
+	<p>&copy; {currentYear} &middot; Built with ❤️ by caiohenrqq</p>
+	<p class="text-text/30">
+		{locale === "pt-BR" ? "psst: abra o console 👀" : "psst: open the console 👀"}
 	</p>
 </footer>
