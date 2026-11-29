@@ -50,8 +50,11 @@
 }
 
 @layer utilities {
+	/* One layout rule for the header and every section: content is at most 48rem
+	   wide and always keeps a 1.5rem gutter, so nothing ever touches the edge and
+	   the navbar, headings and content share the exact same left and right edges. */
 	.container {
-		@apply mx-auto w-full max-w-3xl;
+		@apply mx-auto w-full max-w-[51rem] px-6;
 	}
 
 	.border {
