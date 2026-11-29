@@ -153,11 +153,3 @@
 		scroll-behavior: auto !important;
 	}
 }
-
-/* ---------- stack list ---------- */
-
-.skill-item:not(:last-child)::after {
-	content: "·";
-	margin-inline: 0.6rem;
-	color: rgb(224 224 224 / 0.25);
-}
