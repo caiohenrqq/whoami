@@ -7,10 +7,10 @@
 Bilingual (English and Portuguese), calm to read, aligned to a single grid, with a few terminal touches.
 
 [![build](https://github.com/caiohenrqq/whoami/actions/workflows/build.yml/badge.svg)](https://github.com/caiohenrqq/whoami/actions/workflows/build.yml)
-[![release](https://img.shields.io/github/v/release/caiohenrqq/whoami)](https://github.com/caiohenrqq/whoami/releases)
+[![release](https://img.shields.io/github/v/release/caiohenrqq/whoami?sort=semver)](https://github.com/caiohenrqq/whoami/releases)
 [![site](https://img.shields.io/website?url=https%3A%2F%2Fcaiohenrique.vercel.app&label=site)](https://caiohenrique.vercel.app)
 [![astro](https://img.shields.io/badge/astro-5-ff5d01)](https://astro.build/)
-[![license](https://img.shields.io/github/license/caiohenrqq/whoami)](#license)
+[![license](https://img.shields.io/badge/license-MIT-blue)](#license)
 
 **[caiohenrique.vercel.app](https://caiohenrique.vercel.app)** · [Português](https://caiohenrique.vercel.app/pt-BR) · [CV (EN)](https://caiohenrique.vercel.app/cv/Caio_Henrique_Software_Engineer.pdf) · [CV (PT-BR)](https://caiohenrique.vercel.app/cv/Caio_Henrique_Engenheiro_de_Software.pdf)
 
