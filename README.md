@@ -14,7 +14,7 @@ Bilingual (English and Portuguese), calm to read, aligned to a single grid, with
 
 **[caiohenrique.vercel.app](https://caiohenrique.vercel.app)** · [Português](https://caiohenrique.vercel.app/pt-BR) · [CV (EN)](https://caiohenrique.vercel.app/cv/Caio_Henrique_Software_Engineer.pdf) · [CV (PT-BR)](https://caiohenrique.vercel.app/cv/Caio_Henrique_Engenheiro_de_Software.pdf)
 
-<img src=".github/assets/preview.png" alt="The portfolio's about section on a laptop and on a phone" width="900">
+<img src=".github/assets/preview.webp" alt="A short tour of the portfolio: the typed greeting, smooth scrolling through experience, stack and projects, then switching to Portuguese" width="900">
 
 </div>
 
