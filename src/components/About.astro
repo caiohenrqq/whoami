@@ -73,24 +73,23 @@ const link =
     )
   }
 
-  <div class="flex justify-center mb-5">
+  <div class="flex flex-col items-center gap-4 pt-4">
     <SocialLinks locale={locale} />
+    <a href="#impact" class="flex flex-col items-center" aria-label={t.sections.impact}>
+      <svg
+        viewBox="0 0 24 24"
+        class="scroll-arrow h-10 w-10"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M6 9l6 6 6-6"></path>
+      </svg>
+    </a>
   </div>
-  <div class="border"></div>
-  <a href="#impact" class="flex flex-col items-center" aria-label={t.sections.impact}>
-    <svg
-      viewBox="0 0 24 24"
-      class="scroll-arrow h-10 w-10"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M6 9l6 6 6-6"></path>
-    </svg>
-  </a>
 </div>
 
 <script>
