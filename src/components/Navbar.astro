@@ -3,123 +3,114 @@ import { HiMenu, HiX } from "react-icons/hi";
 import { getLocale, ui } from "@/data/i18n";
 
 const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
-const currentLanguage = getLocale(path);
-const t = ui[currentLanguage];
-const isJourney = path === "/journey" || path === "/pt-BR/jornada";
+const locale = getLocale(path);
+const t = ui[locale];
 const isHome = path === "/" || path === "/pt-BR";
+const isJourney = path === "/journey" || path === "/pt-BR/jornada";
 
-const alternateLanguage = currentLanguage === "pt-BR" ? "en" : "pt-BR";
-const flag = currentLanguage === "pt-BR" ? "🇺🇸" : "🇧🇷";
-
-function alternateRoute() {
-  if (path === "/journey") return "/pt-BR/jornada";
-  if (path === "/pt-BR/jornada") return "/journey";
-  if (currentLanguage === "pt-BR") return path.replace(/^\/pt-BR/, "") || "/";
-  return path === "/" ? "/pt-BR" : `/pt-BR${path}`;
+function routeIn(target: "en" | "pt-BR") {
+  if (path === "/journey" || path === "/pt-BR/jornada") return target === "en" ? "/journey" : "/pt-BR/jornada";
+  const enPath = path.replace(/^\/pt-BR/, "") || "/";
+  return target === "en" ? enPath : enPath === "/" ? "/pt-BR" : `/pt-BR${enPath}`;
 }
 
-// Anchor links work from any page: on the home page they scroll, elsewhere they navigate home first.
+// Section links work from any page: on home they scroll, elsewhere they go home first.
 const homeAnchor = (id: string) => `${isHome ? "" : t.home}#${id}`;
 
 const links = [
-  { href: t.journeyPath, label: t.sections.journey, section: null },
   { href: homeAnchor("experience"), label: t.sections.experience, section: "experience" },
   { href: homeAnchor("stack"), label: t.sections.stack, section: "stack" },
   { href: homeAnchor("projects"), label: t.sections.projects, section: "projects" },
+  { href: t.journeyPath, label: t.sections.journey, section: null, current: isJourney },
   { href: homeAnchor("contact"), label: t.sections.contact, section: "contact" },
 ];
+
+const languages = [
+  { code: "en", label: "EN", name: "English" },
+  { code: "pt-BR", label: "PT", name: "Português" },
+] as const;
 ---
 
 <header
-  class="site-header sticky top-0 z-40 w-full px-5 md:px-0 py-4 md:py-5 font-bold tracking-wider transition-[background-color,backdrop-filter,border-color] duration-300 border-b border-transparent"
+  class="site-header sticky top-0 z-40 w-full border-b border-transparent transition-[background-color,backdrop-filter,border-color] duration-300"
 >
-  <nav class={`container flex items-center ${isJourney ? "justify-center" : "justify-between"}`}>
-    <a href={t.home === "/pt-BR" ? "/pt-BR" : "/"} class="text-xs sm:text-sm hover:text-accent transition-colors">
-      /whoami
+  <nav class="container flex h-16 md:h-20 items-center justify-between gap-6" aria-label="Main">
+    <a href={t.home} class="text-sm font-bold tracking-wide hover:text-accent transition-colors shrink-0">
+      <span class="text-highlight">~</span>/whoami
     </a>
 
-    {
-      isJourney && (
-        <a
-          href={alternateRoute()}
-          hreflang={alternateLanguage}
-          aria-label={t.switchLanguage}
-          class="ml-3 opacity-80 hover:opacity-100 inline-flex items-center"
-        >
-          <span class="text-xl">{flag}</span>
-        </a>
-      )
-    }
+    <div class="flex items-center gap-5 lg:gap-7">
+      <ul class="hidden md:flex items-center gap-5 lg:gap-7 text-[0.8rem] font-medium">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                data-section={link.section}
+                aria-current={link.current ? "page" : undefined}
+                class="nav-link text-text/80 hover:text-text transition-colors"
+              >{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
 
-    {
-      !isJourney && (
-        <div class="hidden md:flex items-center gap-5">
-          {links.map((link) => (
+      <span class="hidden md:block h-4 w-px bg-white/15" aria-hidden="true"></span>
+
+      <div
+        class="flex items-center rounded-full border border-white/15 p-0.5 text-[0.7rem] font-bold"
+        role="group"
+        aria-label={locale === "pt-BR" ? "Idioma" : "Language"}
+      >
+        {
+          languages.map((lang) =>
+            lang.code === locale ? (
+              <span class="rounded-full bg-highlight px-2.5 py-1 text-primary" aria-current="true" title={lang.name}>{lang.label}</span>
+            ) : (
+              <a
+                href={routeIn(lang.code)}
+                hreflang={lang.code}
+                lang={lang.code}
+                title={lang.name}
+                aria-label={t.switchLanguage}
+                class="rounded-full px-2.5 py-1 text-text/60 hover:text-text transition-colors"
+              >{lang.label}</a>
+            ),
+          )
+        }
+      </div>
+
+      <button
+        id="menu-navbar-mobile-toggle"
+        type="button"
+        class="group md:hidden rounded py-1 pl-1"
+        aria-label={t.toggleMenu}
+        aria-controls="mobile-navbar-menu"
+        aria-expanded="false"
+        data-open="false"
+      >
+        <HiMenu className="h-6 w-6 block group-data-[open=true]:hidden" aria-hidden="true" />
+        <HiX className="h-6 w-6 hidden group-data-[open=true]:block" aria-hidden="true" />
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-navbar-menu" class="md:hidden hidden origin-top">
+    <ul class="container flex flex-col gap-1 pb-5 text-sm font-medium">
+      {
+        links.map((link) => (
+          <li>
             <a
               href={link.href}
               data-section={link.section}
-              class="nav-link text-sm hover:text-accent transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-          <a
-            href={alternateRoute()}
-            hreflang={alternateLanguage}
-            aria-label={t.switchLanguage}
-            class="text-sm opacity-80 hover:opacity-100 inline-flex items-center gap-1"
-          >
-            <span class="text-[0.6rem] align-super font-normal">{t.switchHint}</span>
-            <span class="text-xl">{flag}</span>
-          </a>
-        </div>
-      )
-    }
-
-    {
-      !isJourney && (
-        <div class="md:hidden ml-auto flex items-center gap-3">
-          <a
-            href={alternateRoute()}
-            hreflang={alternateLanguage}
-            aria-label={t.switchLanguage}
-            class="inline-flex items-center opacity-80 hover:opacity-100"
-          >
-            <span class="text-2xl leading-none">{flag}</span>
-          </a>
-
-          <button
-            id="menu-navbar-mobile-toggle"
-            type="button"
-            class="group rounded p-1"
-            aria-label={t.toggleMenu}
-            aria-controls="mobile-navbar-menu"
-            aria-expanded="false"
-            data-open="false"
-          >
-            <HiMenu className="h-6 w-6 block group-data-[open=true]:hidden" aria-hidden="true" />
-            <HiX className="h-6 w-6 hidden group-data-[open=true]:block" aria-hidden="true" />
-          </button>
-        </div>
-      )
-    }
-  </nav>
-
-  {
-    !isJourney && (
-      <div id="mobile-navbar-menu" class="md:hidden hidden mt-2 origin-top">
-        <ul class="flex flex-col gap-4 p-4">
-          {links.map((link) => (
-            <li>
-              <a href={link.href} data-section={link.section} class="nav-link block py-1 text-sm hover:text-accent transition-colors">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )
-  }
+              aria-current={link.current ? "page" : undefined}
+              class="nav-link inline-block py-2 text-text/80 hover:text-text transition-colors"
+            >{link.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </header>
 
 <script>

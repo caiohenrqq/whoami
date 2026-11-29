@@ -65,14 +65,37 @@
 /* ---------- header ---------- */
 
 .site-header.is-scrolled {
-	background-color: rgb(26 26 26 / 0.75);
+	background-color: rgb(26 26 26 / 0.9);
 	backdrop-filter: blur(10px);
 	-webkit-backdrop-filter: blur(10px);
 	border-bottom-color: rgb(255 255 255 / 0.06);
 }
 
-.nav-link.is-active {
+.nav-link {
+	position: relative;
+}
+
+.nav-link::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -6px;
+	height: 2px;
+	background: var(--color-highlight);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 0.25s ease;
+}
+
+.nav-link.is-active,
+.nav-link[aria-current="page"] {
 	color: var(--color-highlight);
+}
+
+.nav-link.is-active::after,
+.nav-link[aria-current="page"]::after {
+	transform: scaleX(1);
 }
 
 /* ---------- cursor ---------- */
