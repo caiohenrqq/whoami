@@ -22,6 +22,8 @@ const t = ui[locale];
     <About locale={locale} />
   </Section>
 
+  <div class="border"></div>
+
   <Section id="impact" title={t.sections.impact}>
     <Impact locale={locale} />
   </Section>
@@ -29,7 +31,7 @@ const t = ui[locale];
   <div class="border"></div>
 
   <Section id="experience" title={t.sections.experience}>
-    <ol class="mt-6">
+    <ol>
       {experiences.map((job) => <ExperienceItem job={job} locale={locale} />)}
     </ol>
   </Section>
@@ -43,7 +45,9 @@ const t = ui[locale];
   <div class="border"></div>
 
   <Section id="projects" title={t.sections.projects}>
-    {projects.map((project) => <ProjectCard project={project} locale={locale} />)}
+    <div>
+      {projects.map((project) => <ProjectCard project={project} locale={locale} />)}
+    </div>
   </Section>
 
   <div class="border"></div>

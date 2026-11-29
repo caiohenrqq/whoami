@@ -5,7 +5,6 @@
 	--color-background: #1a1a1a;
 	--color-primary: #2a2a2a;
 	--color-text: #e0e0e0;
-	--color-accent: #9b59b6;
 	--color-secondary: #3498db;
 	--color-highlight: #f1c40f;
 	--font-heading: "PT Serif", "serif";
@@ -105,10 +104,10 @@
 	--y: -100px;
 	--s: 1;
 	position: fixed;
-	top: -6px;
-	left: -6px;
-	width: 12px;
-	height: 12px;
+	top: -4px;
+	left: -4px;
+	width: 8px;
+	height: 8px;
 	border-radius: 50%;
 	background: var(--color-text);
 	pointer-events: none;
@@ -124,13 +123,12 @@
 }
 
 .cursor-ball.is-visible {
-	opacity: 1;
+	opacity: 0.45;
 }
 
-.cursor-ball.is-hovering {
-	--s: 2.2;
-	background: var(--color-highlight);
-	mix-blend-mode: difference;
+.cursor-ball.is-visible.is-hovering {
+	--s: 2.5;
+	opacity: 0.25;
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -139,20 +137,45 @@
 	}
 }
 
+/* ---------- terminal touches ---------- */
+
+/* External text links read like paths: a small arrow, nothing else. */
+a.ext::after {
+	content: "\2197";
+	content: "\2197" / "";
+	display: inline-block;
+	margin-left: 0.2em;
+	font-size: 0.75em;
+	font-weight: 400;
+	text-decoration: none;
+	opacity: 0.6;
+}
+
+/* Typed.js block caret, blinking gently instead of flickering. */
+.typed-cursor.typed-cursor--blink {
+	animation: caret-blink 1.2s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+	50% {
+		opacity: 0;
+	}
+}
+
 /* ---------- motion ---------- */
 
 .timeline-pulse {
 	box-shadow: 0 0 0 0 rgb(241 196 15 / 0.6);
-	animation: timeline-pulse 2.2s ease-out infinite;
+	animation: timeline-pulse 3.2s ease-out infinite;
 }
 
 @keyframes timeline-pulse {
 	0% {
-		box-shadow: 0 0 0 0 rgb(241 196 15 / 0.55);
+		box-shadow: 0 0 0 0 rgb(241 196 15 / 0.35);
 	}
 	70%,
 	100% {
-		box-shadow: 0 0 0 10px rgb(241 196 15 / 0);
+		box-shadow: 0 0 0 6px rgb(241 196 15 / 0);
 	}
 }
 

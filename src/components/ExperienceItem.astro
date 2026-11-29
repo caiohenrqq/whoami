@@ -1,5 +1,6 @@
 ---
 import { ui } from "@/data/i18n";
+import Tags from "./Tags.astro";
 import {
 	type Experience,
 	formatDuration,
@@ -21,7 +22,7 @@ const range = `${formatYearMonth(job.start, locale)} – ${
 const duration = formatDuration(job.start, job.end, locale);
 ---
 
-<li class="group relative pb-10 last:pb-0">
+<li class="group relative pb-12 last:pb-0">
   <!-- timeline rail + node live in the gutter, so the text lines up with the section heading -->
   <span class="absolute -left-[13px] top-3 bottom-0 w-px bg-white/10 group-last:hidden" aria-hidden="true"></span>
   <span
@@ -36,31 +37,27 @@ const duration = formatDuration(job.start, job.end, locale);
     <h3 class="font-heading text-xl font-bold">{job.role[locale]}</h3>
     {
       isCurrent && (
-        <span class="rounded-full bg-highlight/15 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-widest text-highlight">
-          {t.current}
-        </span>
+        <span class="rounded-full bg-highlight/15 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-widest text-highlight">{t.current}</span>
       )
     }
   </div>
   <p class="text-secondary font-medium">
     {
       job.url ? (
-        <a href={job.url} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors underline decoration-dotted underline-offset-4">{job.company}</a>
+        <a href={job.url} target="_blank" rel="noopener noreferrer" class="ext hover:text-highlight transition-colors underline decoration-dotted underline-offset-4">{job.company}</a>
       ) : (
         job.company
       )
     }
-    <span class="text-secondary/70"> · {job.location[locale]}</span>
   </p>
 
-  <p class="mt-1 mb-3 text-sm text-text/50">
-    <time datetime={job.start}>{range}</time>
-    <span class="text-text/30"> · {duration}</span>
+  <p class="mt-1 text-sm text-text/45">
+    <span class="text-text/30" aria-hidden="true">// </span><time datetime={job.start}>{range}</time> · {duration} · {job.location[locale]}
   </p>
 
-  <p class="text-text/90 mb-4">{job.summary[locale]}</p>
+  <p class="mt-4 text-text/90">{job.summary[locale]}</p>
 
-  <ul class="space-y-2 tracking-tight text-text/90 text-sm">
+  <ul class="mt-4 space-y-2 tracking-tight text-text/90 text-sm">
     {
       job.highlights[locale].map((item) => (
         <li class="flex gap-2">
@@ -71,11 +68,7 @@ const duration = formatDuration(job.start, job.end, locale);
     }
   </ul>
 
-  <div class="flex flex-wrap gap-2 mt-4">
-    {
-      job.stack.map((tag) => (
-        <span class="text-xs bg-secondary/20 text-secondary px-2 py-1 rounded-full">{tag}</span>
-      ))
-    }
+  <div class="mt-4">
+    <Tags items={job.stack} label={t.stackLabel} />
   </div>
 </li>
