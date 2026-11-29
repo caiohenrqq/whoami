@@ -1,7 +1,9 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Contact from "@components/Contact.astro";
+import Age from "@components/Age.astro";
 import Section from "@components/Section.astro";
+import { journeyAlternates } from "@/data/seo";
 import CircularGallery from "@/blocks/Components/CircularGallery/CircularGallery";
 
 const siteUrl = "https://caiohenrique.vercel.app";
@@ -10,11 +12,7 @@ const title = "Jornada | Caio Henrique";
 const description =
   "História pessoal de Caio Henrique sobre resiliência, recuperação, programação autodidata e o caminho até a engenharia de software.";
 const canonicalPath = "/pt-BR/jornada";
-const alternateLocales = [
-  { hrefLang: "en", path: "/journey" },
-  { hrefLang: "pt-BR", path: "/pt-BR/jornada" },
-  { hrefLang: "x-default", path: "/journey" },
-];
+const alternateLocales = journeyAlternates;
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -66,7 +64,7 @@ const galleryItems = [
   structuredData={structuredData}
 >
   <div class="container">
-    <Section title="Jornada" id="jornada">
+    <Section title="Jornada" id="jornada" as="h1">
       <p class="text-neutral-400 italic text-center p-4 my-8">
         "Não importa de onde você vem nem o que está enfrentando. Você sempre
         pode ser um herói, apenas continue tentando!"
@@ -81,7 +79,7 @@ const galleryItems = [
         <p
           class="first-letter:text-4xl first-letter:font-bold first-letter:mr-2 first-letter:float-left first-letter:leading-none first-line:tracking-wide"
         >
-          Meu nome é Caio Henrique de Oliveira Santana, tenho 21 anos. Nasci e
+          Meu nome é Caio Henrique de Oliveira Santana, tenho <Age /> anos. Nasci e
           cresci em Ji-Paraná, Rondônia, longe dos grandes polos de tecnologia,
           e isso moldou meu jeito de resolver problemas. Muitas vezes precisei
           aprender sozinho, porque as oportunidades por aqui eram raras.
@@ -120,11 +118,18 @@ const galleryItems = [
         </p>
 
         <p>
-          No BuscaSim, atuar como full-stack me ensinou muitoo sobre escalabilidade. Construí
+          No BuscaSim, atuar como full-stack me ensinou muito sobre escalabilidade. Construí
           features que moveram métricas de verdade: um motor de testes A/B com
           lógica por fluxos, dando flexibilidade à empresa, e uma camada de
           integração com múltiplas APIs usando Strategy Pattern. Ver impacto
           real no usuário ensina responsabilidade como teoria nenhuma consegue.
+        </p>
+
+        <p>
+          Hoje estou na Celcoin, trabalhando com infraestrutura financeira:
+          modernizando um sistema legado enorme e rastreando fluxos assíncronos
+          na AWS quando algo quebra em produção. Quando o assunto é dinheiro de
+          verdade, os fundamentos deixam de ser teoria.
         </p>
 
         <div class="h-px bg-neutral-200"></div>
@@ -136,7 +141,7 @@ const galleryItems = [
 
         <p>
           No fundo, continuo obcecado por jogos. Quis ser pro player de CS:GO ou
-          Fortnite mass... não aconteceu. Entretanto o espírito competitivo migrou para o
+          Fortnite, mas... não aconteceu. Ainda assim, o espírito competitivo migrou para o
           código. Encaro programação com muita seriedade: treino constante, melhora
           contínua, sempre buscando dar o próximo passo.
         </p>
@@ -151,7 +156,7 @@ const galleryItems = [
 
         <p>
           No fim, minha história não é só sobre stack ou sobre eu ser algum gênio no código. É sobre teimosia e recusa
-          em ficar no chão. Simplesmente sou obcecado pelo que faço, e é isso que vêm me trazendo tão longe. Claro, isso aqui é só o primeiro capítulo.
+          em ficar no chão. Simplesmente sou obcecado pelo que faço, e é isso que vem me trazendo tão longe. Claro, isso aqui é só o primeiro capítulo.
         </p>
 
         <p class="text-neutral-400 italic text-center p-4 my-8">
@@ -165,7 +170,7 @@ const galleryItems = [
   <div
     class="sm:mx-auto h-[380px] sm:h-[420px] md:h-[500px] overflow-visible mb-25 md:mb-33"
   >
-    <CircularGallery bend={1} items={galleryItems} client:load />
+    <CircularGallery bend={1} items={galleryItems} client:visible />
     <div class="text-center opacity-60">role para o lado aqui</div>
   </div>
   <div class="flex flex-col items-center">
@@ -177,9 +182,10 @@ const galleryItems = [
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
+      aria-hidden="true"
     >
       <path d="M6 9l6 6 6-6"></path>
     </svg>
   </div>
-  <Contact />
+  <Contact locale="pt-BR" />
 </Layout>
