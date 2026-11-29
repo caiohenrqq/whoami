@@ -21,12 +21,12 @@ const range = `${formatYearMonth(job.start, locale)} – ${
 const duration = formatDuration(job.start, job.end, locale);
 ---
 
-<li class="group relative pl-8 pb-10 last:pb-0">
-  <!-- timeline rail + node -->
-  <span class="absolute left-[5px] top-3 bottom-0 w-px bg-white/10 group-last:hidden" aria-hidden="true"></span>
+<li class="group relative pb-10 last:pb-0">
+  <!-- timeline rail + node live in the gutter, so the text lines up with the section heading -->
+  <span class="absolute -left-[13px] top-3 bottom-0 w-px bg-white/10 group-last:hidden" aria-hidden="true"></span>
   <span
     class:list={[
-      "absolute left-0 top-2 h-[11px] w-[11px] rounded-full border-2",
+      "absolute -left-[18px] top-[9px] h-[11px] w-[11px] rounded-full border-2",
       isCurrent ? "border-highlight bg-highlight timeline-pulse" : "border-white/30 bg-background",
     ]}
     aria-hidden="true"
@@ -45,9 +45,7 @@ const duration = formatDuration(job.start, job.end, locale);
   <p class="text-secondary font-medium">
     {
       job.url ? (
-        <a href={job.url} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors underline decoration-dotted underline-offset-4">
-          {job.company}
-        </a>
+        <a href={job.url} target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors underline decoration-dotted underline-offset-4">{job.company}</a>
       ) : (
         job.company
       )
