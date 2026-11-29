@@ -75,6 +75,9 @@
 /* ---------- cursor ---------- */
 
 .cursor-ball {
+	--x: -100px;
+	--y: -100px;
+	--s: 1;
 	position: fixed;
 	top: -6px;
 	left: -6px;
@@ -85,10 +88,12 @@
 	pointer-events: none;
 	z-index: 60;
 	opacity: 0;
+	/* Scale lives inside the same transform, after the translate, so it grows the dot
+	   around its own center instead of scaling its on-screen position too. */
+	transform: translate(var(--x), var(--y)) scale(var(--s));
 	transition:
 		transform 0.2s ease,
 		opacity 0.2s ease,
-		scale 0.2s ease,
 		background-color 0.2s ease;
 }
 
@@ -97,7 +102,7 @@
 }
 
 .cursor-ball.is-hovering {
-	scale: 2.2;
+	--s: 2.2;
 	background: var(--color-highlight);
 	mix-blend-mode: difference;
 }

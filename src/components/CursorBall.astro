@@ -10,7 +10,8 @@
       if (!finePointer.matches) return;
       const ball = document.querySelector<HTMLElement>(".cursor-ball");
       if (!ball) return;
-      ball.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
+      ball.style.setProperty("--x", `${event.clientX}px`);
+      ball.style.setProperty("--y", `${event.clientY}px`);
       ball.classList.add("is-visible");
       const interactive = (event.target as Element | null)?.closest?.("a, button");
       ball.classList.toggle("is-hovering", Boolean(interactive));
