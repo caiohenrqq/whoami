@@ -17,6 +17,20 @@
 		@apply cursor-default;
 	}
 
+	/* Interactive things should look interactive. */
+	a,
+	a *,
+	button,
+	button *,
+	summary,
+	[role="button"] {
+		@apply cursor-pointer;
+	}
+
+	:focus-visible {
+		@apply outline-2 outline-offset-2 outline-highlight rounded-sm;
+	}
+
 	::selection {
 		@apply bg-highlight text-primary;
 	}
@@ -27,7 +41,7 @@
 
 	html,
 	body {
-		height: 100%;
+		min-height: 100%;
 	}
 
 	body {
@@ -45,48 +59,100 @@
 	}
 }
 
-.cursor-spotlight {
-	position: fixed;
-	inset: 0;
-	pointer-events: none;
-	background: repeating-linear-gradient(
-			0deg,
-			rgba(255, 255, 255, 0.05) 0 1px,
-			transparent 1px 24px
-		),
-		repeating-linear-gradient(
-			90deg,
-			rgba(255, 255, 255, 0.05) 0 1px,
-			transparent 1px 24px
-		);
-	background-size: 24px 24px;
-	mask-image: radial-gradient(
-		circle 120px at var(--x, 50%) var(--y, 50%),
-		white 70%,
-		transparent 100%
-	);
-	-webkit-mask-image: radial-gradient(
-		circle 120px at var(--x, 50%) var(--y, 50%),
-		white 70%,
-		transparent 150%
-	);
+/* ---------- header ---------- */
+
+.site-header.is-scrolled {
+	background-color: rgb(26 26 26 / 0.75);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	border-bottom-color: rgb(255 255 255 / 0.06);
 }
 
+.nav-link.is-active {
+	color: var(--color-highlight);
+}
+
+/* ---------- cursor ---------- */
+
 .cursor-ball {
-	transition: transform 0.2s ease;
 	position: fixed;
-	top: 0;
-	left: 0;
+	top: -6px;
+	left: -6px;
 	width: 12px;
 	height: 12px;
 	border-radius: 50%;
 	background: var(--color-text);
 	pointer-events: none;
-	transform: translate(-50%, -50%);
+	z-index: 60;
+	opacity: 0;
+	transition:
+		transform 0.2s ease,
+		opacity 0.2s ease,
+		scale 0.2s ease,
+		background-color 0.2s ease;
 }
 
-.about-greeting {
-	background-image: linear-gradient(90deg, #fdc500, #f99c2d);
-	background-size: 0% 100%;
-	background-repeat: no-repeat;
+.cursor-ball.is-visible {
+	opacity: 1;
+}
+
+.cursor-ball.is-hovering {
+	scale: 2.2;
+	background: var(--color-highlight);
+	mix-blend-mode: difference;
+}
+
+@media (hover: none), (pointer: coarse) {
+	.cursor-ball {
+		display: none;
+	}
+}
+
+/* ---------- motion ---------- */
+
+.timeline-pulse {
+	box-shadow: 0 0 0 0 rgb(241 196 15 / 0.6);
+	animation: timeline-pulse 2.2s ease-out infinite;
+}
+
+@keyframes timeline-pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgb(241 196 15 / 0.55);
+	}
+	70%,
+	100% {
+		box-shadow: 0 0 0 10px rgb(241 196 15 / 0);
+	}
+}
+
+.scroll-arrow {
+	animation: scroll-arrow 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes scroll-arrow {
+	from {
+		transform: translateY(0) rotate(0deg);
+	}
+	to {
+		transform: translateY(8px) rotate(-3deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* ---------- stack list ---------- */
+
+.skill-item:not(:last-child)::after {
+	content: "·";
+	margin-inline: 0.6rem;
+	color: rgb(224 224 224 / 0.25);
 }

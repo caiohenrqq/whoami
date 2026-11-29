@@ -1,18 +1,24 @@
-<div class="cursor-ball hidden md:block" />
+<div class="cursor-ball" aria-hidden="true"></div>
 
-<script is:inline>
-  const handleMouseMove = (event) => {
-    const cursorBall = document.querySelector('.cursor-ball');
-    if (cursorBall) {
-      cursorBall.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
-    }
-  };
+<script>
+  // Bundled module script: runs once, even across view-transition navigations.
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-  const initCursorBall = () => {
-    window.removeEventListener('mousemove', handleMouseMove);
+  window.addEventListener(
+    "mousemove",
+    (event) => {
+      if (!finePointer.matches) return;
+      const ball = document.querySelector<HTMLElement>(".cursor-ball");
+      if (!ball) return;
+      ball.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
+      ball.classList.add("is-visible");
+      const interactive = (event.target as Element | null)?.closest?.("a, button");
+      ball.classList.toggle("is-hovering", Boolean(interactive));
+    },
+    { passive: true },
+  );
 
-    if (window.innerWidth >= 768) window.addEventListener('mousemove', handleMouseMove);
-  };
-
-  document.addEventListener('astro:page-load', initCursorBall);
+  document.documentElement.addEventListener("mouseleave", () => {
+    document.querySelector(".cursor-ball")?.classList.remove("is-visible");
+  });
 </script>

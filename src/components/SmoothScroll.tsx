@@ -4,81 +4,78 @@ import Lenis from "lenis";
 import { useEffect } from "react";
 import "lenis/dist/lenis.css";
 
+const NAV_OFFSET = 88;
+
 export default function SmoothScroll() {
-  useEffect(() => {
-    if (typeof window === "undefined") return;
+	useEffect(() => {
+		if (typeof window === "undefined") return;
+		// Respect the OS setting: no scroll hijacking for people who asked for less motion.
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    gsap.registerPlugin(ScrollTrigger);
+		gsap.registerPlugin(ScrollTrigger);
 
-    const NAV_HEIGHT = 112;
-    const smoothScrolling = new Lenis({
-      duration: 1.2,
-      smoothWheel: true,
-      syncTouch: false,
-    });
+		const lenis = new Lenis({
+			duration: 1.2,
+			smoothWheel: true,
+			syncTouch: false,
+		});
 
-    const updateSmoothScroll = (time: number) => {
-      smoothScrolling.raf(time * 1000);
-      ScrollTrigger.update();
-    };
+		const raf = (time: number) => lenis.raf(time * 1000);
+		gsap.ticker.add(raf);
+		gsap.ticker.lagSmoothing(0);
+		lenis.on("scroll", ScrollTrigger.update);
 
-    gsap.ticker.add(updateSmoothScroll);
-    gsap.ticker.lagSmoothing(0);
-    smoothScrolling.on("scroll", ScrollTrigger.update);
+		const scrollToElement = (element: Element) =>
+			lenis.scrollTo(element as HTMLElement, {
+				offset: -NAV_OFFSET,
+				duration: 1,
+				easing: (t: number) => 1 - (1 - t) ** 3,
+			});
 
-    const handleAnchorLinkClick = (event: MouseEvent) => {
-      const anchor = (event.target as HTMLElement).closest(
-        'a[href*="#"]'
-      ) as HTMLAnchorElement | null;
-      if (!anchor) return;
+		const handleAnchorClick = (event: MouseEvent) => {
+			if (event.defaultPrevented || event.button !== 0) return;
+			if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-      const url = new URL(anchor.href, window.location.href);
+			const anchor = (event.target as HTMLElement).closest<HTMLAnchorElement>(
+				'a[href*="#"]',
+			);
+			if (!anchor) return;
 
-      if (url.origin !== window.location.origin) return;
+			const url = new URL(anchor.href, window.location.href);
+			if (url.origin !== window.location.origin) return;
+			if (url.pathname.replace(/\/$/, "") !== window.location.pathname.replace(/\/$/, ""))
+				return;
+			if (!url.hash) return;
 
-      if (url.pathname !== window.location.pathname) return;
+			const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+			if (!target) return;
 
-      if (!url.hash) return;
-      const targetElement = document.querySelector(url.hash);
-      if (!targetElement) return;
+			event.preventDefault();
+			history.replaceState(null, "", url.hash);
+			scrollToElement(target);
+		};
 
-      event.preventDefault();
-      smoothScrolling.scrollTo(targetElement as HTMLElement, {
-        offset: -NAV_HEIGHT,
-        duration: 1,
-        easing: (t: number) => 1 - (1 - t) ** 3,
-      });
-    };
+		const scrollToHash = () => {
+			if (!window.location.hash) return;
+			const target = document.getElementById(
+				decodeURIComponent(window.location.hash.slice(1)),
+			);
+			if (target) setTimeout(() => scrollToElement(target), 0);
+		};
 
-    document.addEventListener("click", handleAnchorLinkClick);
+		document.addEventListener("click", handleAnchorClick);
+		document.addEventListener("astro:page-load", scrollToHash);
+		scrollToHash();
 
-    const scrollToHashIfPresent = () => {
-      if (!window.location.hash) return;
-      const element = document.querySelector(window.location.hash);
-      if (!element) return;
+		requestAnimationFrame(() => ScrollTrigger.refresh());
 
-      setTimeout(() => {
-        smoothScrolling.scrollTo(element as HTMLElement, {
-          offset: -NAV_HEIGHT,
-          duration: 1,
-          easing: (t: number) => 1 - (1 - t) ** 3,
-        });
-      }, 0);
-    };
+		return () => {
+			gsap.ticker.remove(raf);
+			document.removeEventListener("click", handleAnchorClick);
+			document.removeEventListener("astro:page-load", scrollToHash);
+			lenis.destroy();
+		};
+	}, []);
 
-    window.addEventListener("load", scrollToHashIfPresent);
-    document.addEventListener("astro:after-swap", scrollToHashIfPresent);
-
-    requestAnimationFrame(() => ScrollTrigger.refresh());
-
-    return () => {
-      gsap.ticker.remove(updateSmoothScroll);
-      document.removeEventListener("click", handleAnchorLinkClick);
-      window.removeEventListener("load", scrollToHashIfPresent);
-      document.removeEventListener("astro:after-swap", scrollToHashIfPresent);
-      smoothScrolling.destroy();
-    };
-  }, []);
-
-  return null;
+	return null;
 }
