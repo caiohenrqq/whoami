@@ -1,7 +1,22 @@
 {
 	"name": "whoami",
+	"version": "3.0.0",
+	"private": true,
+	"description": "Caio Henrique's personal portfolio: bilingual (English and Portuguese), built with Astro and deployed on Vercel.",
+	"homepage": "https://caiohenrique.vercel.app",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/caiohenrqq/whoami.git"
+	},
+	"bugs": {
+		"url": "https://github.com/caiohenrqq/whoami/issues"
+	},
+	"author": "Caio Henrique Santana (https://caiohenrique.vercel.app)",
+	"license": "MIT",
 	"type": "module",
-	"version": "0.0.1",
+	"engines": {
+		"node": "18.20.8 || ^20.3.0 || >=22.0.0"
+	},
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build",
