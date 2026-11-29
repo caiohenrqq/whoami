@@ -1,51 +1,64 @@
 import gsap from "gsap";
 
 export function initMobileMenuAnimation() {
-    const buttonMenuNavbarToggleMobile = document.getElementById(
-        "menu-navbar-mobile-toggle",
-    );
-    const menuNavBarMobile = document.getElementById("mobile-navbar-menu");
-    if (!buttonMenuNavbarToggleMobile || !menuNavBarMobile) return;
+    const toggle = document.getElementById("menu-navbar-mobile-toggle");
+    const menu = document.getElementById("mobile-navbar-menu");
+    if (!toggle || !menu) return;
 
-    const navBarLinks = menuNavBarMobile.querySelectorAll("a");
+    const links = menu.querySelectorAll("a");
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+    ).matches;
 
-    gsap.set(menuNavBarMobile, { autoAlpha: 0, yPercent: -100 });
+    gsap.set(menu, { autoAlpha: 0, yPercent: -20 });
 
-    const gsapTimeline = gsap.timeline({ paused: true });
-
-    gsapTimeline
-        .to(menuNavBarMobile, {
+    const timeline = gsap
+        .timeline({ paused: true })
+        .to(menu, {
             autoAlpha: 1,
             yPercent: 0,
-            duration: 0.4,
+            duration: reduceMotion ? 0 : 0.3,
             ease: "power2.out",
         })
         .from(
-            navBarLinks,
+            links,
             {
                 autoAlpha: 0,
-                y: 20,
-                stagger: 0.1,
+                y: 12,
+                stagger: reduceMotion ? 0 : 0.06,
+                duration: reduceMotion ? 0 : 0.3,
                 ease: "power2.out",
             },
-            "-=0.2",
+            "-=0.15",
         );
 
-    buttonMenuNavbarToggleMobile.addEventListener("click", () => {
-        const willBeOpen =
-            buttonMenuNavbarToggleMobile.getAttribute("data-open") !== "true";
-        buttonMenuNavbarToggleMobile.setAttribute(
-            "data-open",
-            String(willBeOpen),
-        );
+    const setOpen = (open) => {
+        toggle.setAttribute("data-open", String(open));
+        toggle.setAttribute("aria-expanded", String(open));
 
-        if (willBeOpen) {
-            menuNavBarMobile.classList.remove("hidden");
-            gsapTimeline.play();
+        if (open) {
+            menu.classList.remove("hidden");
+            timeline.eventCallback("onReverseComplete", null);
+            timeline.play();
         } else {
-            gsapTimeline.reverse().eventCallback("onReverseComplete", () => {
-                menuNavBarMobile.classList.add("hidden");
+            timeline.eventCallback("onReverseComplete", () => {
+                menu.classList.add("hidden");
             });
+            timeline.reverse();
+        }
+    };
+
+    toggle.addEventListener("click", () => {
+        setOpen(toggle.getAttribute("data-open") !== "true");
+    });
+
+    // Close the menu after picking a destination or pressing Escape.
+    for (const link of links) {
+        link.addEventListener("click", () => setOpen(false));
+    }
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && toggle.getAttribute("data-open") === "true") {
+            setOpen(false);
         }
     });
 }
