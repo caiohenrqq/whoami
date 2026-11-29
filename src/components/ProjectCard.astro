@@ -1,6 +1,7 @@
 ---
 import { FaExternalLinkSquareAlt, FaGithub } from "react-icons/fa";
 import { ui } from "@/data/i18n";
+import Tags from "./Tags.astro";
 import { formatYearMonth, type Locale, type Project } from "@/data/profile";
 
 interface Props {
@@ -13,8 +14,8 @@ const t = ui[locale];
 const date = project.date ? formatYearMonth(project.date, locale) : t.ongoing;
 ---
 
-<article class="my-6 block">
-  <div class="mb-1 flex items-center justify-between gap-4">
+<article class="pb-12 last:pb-0">
+  <div class="flex items-center justify-between gap-4">
     <h3 class="font-heading text-xl font-bold">{project.title[locale]}</h3>
 
     <div class="flex items-center gap-3 shrink-0">
@@ -44,15 +45,11 @@ const date = project.date ? formatYearMonth(project.date, locale) : t.ongoing;
       }
     </div>
   </div>
-  <p class="mb-2 text-sm text-text/50">{date}</p>
+  <p class="mt-1 text-sm text-text/45"><span class="text-text/30" aria-hidden="true">// </span>{date}</p>
 
-  <p class="text-text/90 mb-4 text-sm">{project.description[locale]}</p>
+  <p class="mt-4 text-text/90 text-sm">{project.description[locale]}</p>
 
-  <div class="flex flex-wrap gap-2">
-    {
-      project.stack.map((tech) => (
-        <span class="text-xs bg-secondary/20 text-secondary px-2 py-1 rounded-full">{tech}</span>
-      ))
-    }
+  <div class="mt-4">
+    <Tags items={project.stack} label={t.stackLabel} />
   </div>
 </article>

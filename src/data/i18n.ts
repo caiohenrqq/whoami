@@ -27,6 +27,7 @@ export const ui = {
 		contactTail: "together!",
 		contactSub: "Open to a good conversation about backend, distributed systems or anything in between.",
 		impactNote: "numbers from real production work",
+		stackLabel: "Tech stack",
 		scrollHint: "scroll to the side here",
 	},
 	"pt-BR": {
@@ -55,6 +56,7 @@ export const ui = {
 		contactTail: "juntos!",
 		contactSub: "Sempre aberto a uma boa conversa sobre backend, sistemas distribuídos ou qualquer coisa no meio do caminho.",
 		impactNote: "números de trabalho real em produção",
+		stackLabel: "Tecnologias",
 		scrollHint: "role para o lado aqui",
 	},
 } satisfies Record<Locale, unknown>;
