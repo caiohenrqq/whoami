@@ -1,0 +1,25 @@
+---
+import { type Locale, skills } from "@/data/profile";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<dl class="rounded-lg border border-white/10 bg-primary/60 backdrop-blur-sm p-4 sm:p-6 text-sm space-y-3">
+  {
+    skills.map(({ group, items }) => (
+      <div class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-1 sm:gap-4">
+        <dt class="text-highlight">
+          <span class="text-text/40">$ </span>
+          {group[locale]}
+        </dt>
+        <dd class="flex flex-wrap gap-y-1 text-text/85">
+          {items.map((item) => <span class="skill-item">{item}</span>)}
+        </dd>
+      </div>
+    ))
+  }
+</dl>

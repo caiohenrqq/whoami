@@ -1,66 +1,71 @@
 ---
+import { ui } from "@/data/i18n";
+import type { Locale } from "@/data/profile";
 import SocialLinks from "./SocialLinks.astro";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const t = ui[locale];
 ---
 
 <div
-  class="text-center min-h-[50vh] md:min-h-[70vh] flex flex-col items-center justify-center gap-8"
+  class="text-center min-h-[50vh] md:min-h-[60vh] flex flex-col items-center justify-center gap-6"
 >
   <p class="text-xl text-text max-w-2xl">
-    Let's build something <span
-      class="contact-typed-phrase inline-block whitespace-nowrap"
-    ></span>together!
+    {t.contactLead}
+    <span class="contact-typed-phrase inline-block whitespace-nowrap text-highlight" aria-hidden="true"></span>
+    {t.contactTail}
   </p>
-  <SocialLinks locale="en" />
+  <p class="text-sm text-text/60 max-w-md">{t.contactSub}</p>
+  <SocialLinks locale={locale} />
 </div>
 
 <script>
   import Typed from "typed.js";
 
-  if (typeof window !== "undefined") {
-    const amazingVariations = [
-      "amazing",
-      "increíble",
-      "incroyable",
-      "unglaublich",
-      "驚くばかり",
-      "maravilhoso",
-      "fantástico",
-      "офигенно",
-      "خارق",
-      "extraordinário",
-      "素晴らしい",
-      "놀라운",
-      "惊人",
-      "incredibile",
-      "fantastisch",
-      "أروع",
-      "удивительный",
-      "astonishing",
-      "magnifique",
-      "espetacular",
-    ];
+  const words = [
+    "amazing",
+    "incrível",
+    "increíble",
+    "incroyable",
+    "unglaublich",
+    "incredibile",
+    "fantástico",
+    "espetacular",
+    "magnifique",
+    "astonishing",
+    "素晴らしい",
+    "놀라운",
+    "惊人",
+    "офигенно",
+    "رائع",
+  ];
 
-    let contactTypedInstance: Typed | null =  null;
+  let typed: Typed | null = null;
 
-    function initContactTypedAnimation() {
-      if (contactTypedInstance) contactTypedInstance.destroy();
+  function initContactPhrase() {
+    typed?.destroy();
+    typed = null;
+    const target = document.querySelector<HTMLElement>(".contact-typed-phrase");
+    if (!target) return;
 
-      const contactTypePhrase = document.querySelector(".contact-typed-phrase");
-      if (contactTypePhrase) {
-        contactTypedInstance = new Typed(".contact-typed-phrase", {
-          strings: amazingVariations.sort(() => Math.random() - 0.5),
-          typeSpeed: 50,
-          backSpeed: 25,
-          backDelay: 1500,
-          loop: true,
-          showCursor: true,
-          cursorChar: "|",
-        });
-      }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      target.textContent = "amazing";
+      return;
     }
-
-    initContactTypedAnimation();
-
-    document.addEventListener("astro:after-swap", initContactTypedAnimation);
+    typed = new Typed(target, {
+      strings: [...words].sort(() => Math.random() - 0.5),
+      typeSpeed: 50,
+      backSpeed: 25,
+      backDelay: 1500,
+      loop: true,
+      showCursor: true,
+      cursorChar: "|",
+    });
   }
+
+  document.addEventListener("astro:page-load", initContactPhrase);
 </script>

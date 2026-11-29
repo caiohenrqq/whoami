@@ -1,74 +1,58 @@
 ---
 import { FaExternalLinkSquareAlt, FaGithub } from "react-icons/fa";
+import { ui } from "@/data/i18n";
+import { formatYearMonth, type Locale, type Project } from "@/data/profile";
 
 interface Props {
-	title: string;
-	end: string;
-	description: string;
-	technologies: string[];
-	repository: string;
-	website?: string;
-	sample: string[];
+	project: Project;
+	locale: Locale;
 }
 
-const {
-	title,
-	end,
-	description,
-	technologies,
-	sample,
-	repository,
-	website,
-} = Astro.props;
+const { project, locale } = Astro.props;
+const t = ui[locale];
+const date = project.date ? formatYearMonth(project.date, locale) : t.ongoing;
 ---
 
-<div class="my-6 block">
-  <div class="mb-2 flex items-center justify-between">
-    <h3 class="font-heading text-xl font-bold">{title}</h3>
+<article class="my-6 block">
+  <div class="mb-1 flex items-center justify-between gap-4">
+    <h3 class="font-heading text-xl font-bold">{project.title[locale]}</h3>
 
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-3 shrink-0">
+      <a
+        href={project.repository}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t.repo}
+        title={t.repo}
+        class="inline-flex items-center transition-colors hover:text-accent text-xl"
+      >
+        <FaGithub aria-hidden="true" />
+      </a>
       {
-        repository && (
+        project.website && (
           <a
-            href={repository}
+            href={project.website}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Open GitHub repository"
-            class="group inline-flex items-center transition-colors focus:ring-2 hover:text-accent/80 text-xl"
-            title="GitHub repository"
+            aria-label={t.live}
+            title={t.live}
+            class="inline-flex items-center transition-colors hover:text-accent text-xl"
           >
-            <FaGithub />
-          </a>
-        )
-      }
-
-      {
-        website && (
-          <a
-            href={website}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open live website"
-            class="group inline-flex items-center transition-colors hover:text-accent/80 text-xl"
-            title="Live website"
-          >
-            <FaExternalLinkSquareAlt />
+            <FaExternalLinkSquareAlt aria-hidden="true" />
           </a>
         )
       }
     </div>
   </div>
-  <p class="mb-2 text-text/50">{end}</p>
+  <p class="mb-2 text-sm text-text/50">{date}</p>
 
-  <p class="text-text/90 mb-4 text-sm">{description}</p>
+  <p class="text-text/90 mb-4 text-sm">{project.description[locale]}</p>
 
   <div class="flex flex-wrap gap-2">
     {
-      technologies.map((tech) => (
-        <span class="text-xs bg-secondary/20 text-secondary px-2 py-1 rounded-full">
-          {tech}
-        </span>
+      project.stack.map((tech) => (
+        <span class="text-xs bg-secondary/20 text-secondary px-2 py-1 rounded-full">{tech}</span>
       ))
     }
   </div>
-</div>
+</article>

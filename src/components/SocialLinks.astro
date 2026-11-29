@@ -1,60 +1,38 @@
 ---
 import { FaEnvelope, FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { ui } from "@/data/i18n";
+import { type Locale, profile } from "@/data/profile";
 
 interface Props {
-	locale?: "en" | "pt-BR";
+	locale?: Locale;
 }
 
 const { locale = "en" } = Astro.props;
 
-const cvHref =
-	locale === "pt-BR"
-		? "/cv/Caio_Henrique_Engenheiro_Full_Stack.pdf"
-		: "/cv/Caio_Henrique_Full_Stack_Engineer.pdf";
-
 const socialLinks = [
-	{
-		href: "https://github.com/caiohenrqq",
-		label: "GitHub",
-		icon: FaGithub,
-	},
-	{
-		href: "https://linkedin.com/in/caiohenrqq",
-		label: "LinkedIn",
-		icon: FaLinkedin,
-	},
-	{
-		href: cvHref,
-		label: "CV",
-		icon: "CV",
-	},
-	{
-		href: "https://wa.me/5569992974079",
-		label: "WhatsApp",
-		icon: FaWhatsapp,
-	},
-	{
-		href: "mailto:caiohenrqq.profissional@gmail.com",
-		label: "Email",
-		icon: FaEnvelope,
-	},
-];
+	{ href: profile.github, label: "GitHub", icon: FaGithub },
+	{ href: profile.linkedin, label: "LinkedIn", icon: FaLinkedin },
+	{ href: profile.cv[locale], label: ui[locale].cvLabel, icon: "CV" },
+	{ href: profile.whatsapp, label: "WhatsApp", icon: FaWhatsapp },
+	{ href: `mailto:${profile.email}`, label: "Email", icon: FaEnvelope },
+] as const;
 ---
 
-<div class="flex items-center space-x-4 mt-5">
+<div class="flex items-center gap-2 sm:gap-4 mt-5">
   {
     socialLinks.map(({ href, label, icon: Icon }) => (
       <a
         href={href}
-        target="_blank"
+        target={href.startsWith("mailto:") ? undefined : "_blank"}
         rel="noopener noreferrer"
-        class="text-text/70 hover:text-accent transition-colors"
+        class="social-link text-text/70 hover:text-accent transition-all hover:-translate-y-0.5 p-1"
         aria-label={label}
+        title={label}
       >
         {typeof Icon === "string" ? (
-          <span class="font-bold text-lg">{Icon}</span>
+          <span class="font-bold text-lg block px-1">{Icon}</span>
         ) : (
-          <Icon size={24} className="mx-1 my-2" />
+          <Icon size={24} className="mx-1 my-2" aria-hidden="true" />
         )}
       </a>
     ))
