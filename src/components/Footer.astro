@@ -6,6 +6,7 @@ const locale = getLocale(Astro.url.pathname);
 ---
 
 <footer class="text-center py-8 text-xs md:text-sm text-text/50 space-y-1">
+	<p class="text-text/25" aria-hidden="true">~ eof</p>
 	<p>&copy; {currentYear} &middot; Built with ❤️ by caiohenrqq</p>
 	<p class="text-text/30">
 		{locale === "pt-BR" ? "psst: abra o console 👀" : "psst: open the console 👀"}
