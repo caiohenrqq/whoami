@@ -15,7 +15,9 @@ export default defineConfig({
             },
         },
         optimizeDeps: {
-            include: ["@appletosolutions/reactbits"],
+            // ogl is only imported by the journey gallery; pre-bundle it so the dev
+            // server doesn't discover it late and serve a stale (504) optimized dep.
+            include: ["@appletosolutions/reactbits", "ogl"],
         },
         ssr: { noExternal: ["@appletosolutions/reactbits", "gsap"] },
     },
